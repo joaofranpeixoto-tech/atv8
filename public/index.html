@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema - SushiExpress</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .header {
+            margin-bottom: 50px;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+        
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            align-items: center;
+            margin: 40px 0;
+        }
+        
+        .menu-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+            border-color: #764ba2;
+        }
+        
+        .menu-card h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .menu-card p {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+            background: white;
+            color: #764ba2;
+            border-color: #764ba2;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .feature {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .feature h3 {
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        footer {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .footer-text {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .menu-card {
+                padding: 30px 20px;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Adicione esta seção no corpo do index.html -->
+<div class="navigation">
+    <a href="clientes.html" class="nav-button">👥 Clientes</a>
+    <a href="pedidos.html" class="nav-button">📋 Pedidos</a>
+</div>
+    <div class="container">
+        <div class="header">
+            <h1>🍣 SushiExpress</h1>
+            <p class="subtitle">Sistema de Gerenciamento de Clientes e Pedidos</p>
+        </div>
+        
+        <div class="menu">
+            <div class="menu-card">
+                <h2>👥 Gerenciar Clientes</h2>
+                <p>Cadastre, visualize, edite e exclua clientes do sistema. Mantenha seus dados organizados e atualizados.</p>
+                <a href="clientes.html" class="btn">Acessar Clientes</a>
+            </div>
+            
+            <div class="menu-card">
+                <h2>📋 Gerenciar Pedidos</h2>
+                <p>Crie novos pedidos, acompanhe histórico e gerencie todas as informações dos pedidos realizados.</p>
+                <a href="pedidos.html" class="btn">Acessar Pedidos</a>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <h3>⚡ Rápido</h3>
+                <p>Interface otimizada para operações rápidas e eficientes</p>
+            </div>
+            <div class="feature">
+                <h3>🔒 Seguro</h3>
+                <p>Proteção de dados e operações confiáveis</p>
+            </div>
+            <div class="feature">
+                <h3>📊 Completo</h3>
+                <p>Todas as funcionalidades necessárias para gestão</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p class="footer-text">Desenvolvimento Web II - CRUD Completo</p>
+            <p class="footer-text">Tecnologias: HTML5, CSS3, JavaScript, Node.js, Express, MySQL</p>
+        </footer>
+    </div>
+</body>
+</html>

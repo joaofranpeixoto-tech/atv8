@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes - SushiExpress</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 0;
+            margin-bottom: 40px;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .back-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            text-decoration: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateX(-5px);
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .form-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .form-section h2 {
+            color: #667eea;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        
+        .btn-danger {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #ff5252;
+        }
+        
+        .table-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .table-section h2 {
+            color: #667eea;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        tbody tr {
+            border-bottom: 1px solid #eee;
+        }
+        
+        tbody tr:hover {
+            background: #f8f9ff;
+        }
+        
+        td {
+            padding: 15px;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        
+        .edit-btn {
+            background: #4cd964;
+            color: white;
+        }
+        
+        .edit-btn:hover {
+            background: #3ac853;
+        }
+        
+        .delete-btn {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .delete-btn:hover {
+            background: #ff5252;
+        }
+        
+        .message {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div>
+                <h1>👥 Gerenciamento de Clientes</h1>
+                <p>Cadastre e gerencie os clientes do SushiExpress</p>
+            </div>
+            <a href="index.html" class="back-btn">← Voltar ao Menu</a>
+        </div>
+        <!-- No topo da página -->
+<div class="top-nav">
+    <a href="index.html" class="back-btn">🏠 Home</a>
+    <a href="clientes.html" class="nav-btn">👥 Ir para Clientes</a>
+</div>
+    </header>
+    <!-- No topo da página, abaixo do título -->
+<div class="top-nav">
+    <a href="index.html" class="back-btn">🏠 Home</a>
+    <a href="pedidos.html" class="nav-btn">📋 Ir para Pedidos</a>
+</div>
+    <div class="container">
+        <div id="message" class="message"></div>
+        
+        <div class="main-content">
+            <!-- Formulário de Cadastro/Edição -->
+            <div class="form-section">
+                <h2 id="form-title">➕ Cadastrar Novo Cliente</h2>
+                <form id="formCliente">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo *</label>
+                        <input type="text" id="nome" placeholder="Digite o nome do cliente" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">E-mail *</label>
+                        <input type="email" id="email" placeholder="exemplo@email.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="telefone">Telefone *</label>
+                        <input type="text" id="telefone" placeholder="(11) 99999-9999" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="endereco">Endereço *</label>
+                        <input type="text" id="endereco" placeholder="Rua, Número, Bairro, Cidade" required>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button type="submit" id="submit-btn" class="btn btn-primary">Salvar Cliente</button>
+                        <button type="button" id="cancel-btn" class="btn btn-secondary" style="display: none;">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Lista de Clientes -->
+            <div class="table-section">
+                <h2>📋 Lista de Clientes</h2>
+                <div id="clientes-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>E-mail</th>
+                                <th>Telefone</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaClientes">
+                            <!-- Dados serão carregados aqui via JavaScript -->
+                        </tbody>
+                    </table>
+                    <div id="empty-message" class="empty-message" style="display: none;">
+                        Nenhum cliente cadastrado ainda. Comece cadastrando um novo cliente!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Elementos DOM
+        const form = document.getElementById('formCliente');
+        const tabelaClientes = document.getElementById('tabelaClientes');
+        const messageDiv = document.getElementById('message');
+        const formTitle = document.getElementById('form-title');
+        const submitBtn = document.getElementById('submit-btn');
+        const cancelBtn = document.getElementById('cancel-btn');
+        const emptyMessage = document.getElementById('empty-message');
+        
+        let isEditing = false;
+        let currentEditId = null;
+        
+        // Função para mostrar mensagens
+        function showMessage(text, type = 'success') {
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            
+            setTimeout(() => {
+                messageDiv.style.opacity = '0';
+                setTimeout(() => {
+                    messageDiv.textContent = '';
+                    messageDiv.className = 'message';
+                    messageDiv.style.opacity = '1';
+                }, 300);
+            }, 3000);
+        }
+        
+        // Função para carregar clientes
+        async function loadClients() {
+            try {
+                const response = await fetch('/api/clientes');
+                if (!response.ok) throw new Error('Erro ao carregar clientes');
+                
+                const clientes = await response.json();
+                
+                if (clientes.length === 0) {
+                    emptyMessage.style.display = 'block';
+                    return;
+                }
+                
+                emptyMessage.style.display = 'none';
+                tabelaClientes.innerHTML = '';
+                
+                clientes.forEach(cliente => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${cliente.id_cliente}</td>
+                        <td>${cliente.nome}</td>
+                        <td>${cliente.email}</td>
+                        <td>${cliente.telefone}</td>
+                        <td class="actions">
+                            <button onclick="editClient(${cliente.id_cliente})" class="action-btn edit-btn">✏️ Editar</button>
+                            <button onclick="deleteClient(${cliente.id_cliente})" class="action-btn delete-btn">🗑️ Excluir</button>
+                        </td>
+                    `;
+                    tabelaClientes.appendChild(row);
+                });
+            } catch (error) {
+                showMessage('Erro ao carregar clientes: ' + error.message, 'error');
+            }
+        }
+        
+        // Função para cadastrar/atualizar cliente
+        async function saveClient(e) {
+            e.preventDefault();
+            
+            const cliente = {
+                nome: document.getElementById('nome').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                telefone: document.getElementById('telefone').value.trim(),
+                endereco: document.getElementById('endereco').value.trim()
+            };
+            
+            // Validação básica
+            if (!cliente.nome || !cliente.email || !cliente.telefone || !cliente.endereco) {
+                showMessage('Por favor, preencha todos os campos obrigatórios', 'error');
+                return;
+            }
+            
+            try {
+                let response;
+                
+                if (isEditing) {
+                    // Atualizar cliente existente
+                    response = await fetch(`/api/clientes/${currentEditId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(cliente)
+                    });
+                } else {
+                    // Criar novo cliente
+                    response = await fetch('/api/clientes', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(cliente)
+                    });
+                }
+                
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.mensagem || 'Erro ao salvar cliente');
+                }
+                
+                const result = await response.json();
+                showMessage(
+                    isEditing 
+                        ? 'Cliente atualizado com sucesso!' 
+                        : 'Cliente cadastrado com sucesso!'
+                );
+                
+                resetForm();
+                loadClients();
+                
+            } catch (error) {
+                showMessage('Erro: ' + error.message, 'error');
+            }
+        }
+        
+        // Função para editar cliente
+        async function editClient(id) {
+            try {
+                const response = await fetch(`/api/clientes/${id}`);
+                if (!response.ok) throw new Error('Cliente não encontrado');
+                
+                const cliente = await response.json();
+                
+                // Preencher formulário com dados do cliente
+                document.getElementById('nome').value = cliente.nome;
+                document.getElementById('email').value = cliente.email;
+                document.getElementById('telefone').value = cliente.telefone;
+                document.getElementById('endereco').value = cliente.endereco;
+                
+                // Modificar interface para modo edição
+                isEditing = true;
+                currentEditId = id;
+                formTitle.textContent = '✏️ Editar Cliente';
+                submitBtn.textContent = 'Atualizar Cliente';
+                cancelBtn.style.display = 'block';
+                
+                // Rolar para o formulário
+                document.getElementById('nome').focus();
+                
+            } catch (error) {
+                showMessage('Erro ao carregar cliente: ' + error.message, 'error');
+            }
+        }
+        
+        // Função para excluir cliente
+        async function deleteClient(id) {
+            if (!confirm('Tem certeza que deseja excluir este cliente?')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/clientes/${id}`, {
+                    method: 'DELETE'
+                });
+                
+                if (!response.ok) throw new Error('Erro ao excluir cliente');
+                
+                showMessage('Cliente excluído com sucesso!');
+                loadClients();
+                
+                // Se estava editando o cliente excluído, resetar formulário
+                if (currentEditId === id) {
+                    resetForm();
+                }
+                
+            } catch (error) {
+                showMessage('Erro ao excluir cliente: ' + error.message, 'error');
+            }
+        }
+        
+        // Função para resetar formulário
+        function resetForm() {
+            form.reset();
+            isEditing = false;
+            currentEditId = null;
+            formTitle.textContent = '➕ Cadastrar Novo Cliente';
+            submitBtn.textContent = 'Salvar Cliente';
+            cancelBtn.style.display = 'none';
+        }
+        
+        // Event Listeners
+        form.addEventListener('submit', saveClient);
+        cancelBtn.addEventListener('click', resetForm);
+        
+        // Carregar clientes ao iniciar
+        document.addEventListener('DOMContentLoaded', loadClients);
+    </script>
+</body>
+</html>
